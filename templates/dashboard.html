@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Task Manager</title>
+    
+   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-logo">SmartTask</div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('login') }}" class="logout-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <header class="welcome-section">
+            <h1>Welcome, <span id="user-name">User</span>!</h1>
+            <p>Here is what's happening with your tasks today.</p>
+        </header>
+
+        <!-- Analytics Summary -->
+        <section class="analytics-container">
+            <div class="stat-card">
+                <h3>Total Tasks</h3>
+                <p>{{ total_tasks }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Completed</h3>
+                <p>{{ completed_tasks }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending</h3>
+                <p>{{ pending_tasks }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Completion %</h3>
+                <p>{{ completion_percent }}%</p>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <!-- Add Task Form -->
+            <aside class="task-form-section">
+                <div class="card">
+                    <h3>Add New Task</h3>
+                    <form method="POST" action="/add-task">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" name="task" placeholder="Enter task" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="task-desc" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select id="task-priority">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <button type="submit">Add Task</button>
+                    </form>
+                </div>
+            </aside>
+
+            <!-- Task List Section -->
+            <section class="task-list-section">
+                <h3>My Tasks</h3>
+                <div id="task-container" class="task-grid">
+                    {% for task in tasks %}
+
+                   <div class="task-card {% if task.status == 'Completed' %}completed-task{% else %}pending-task{% endif %}">
+
+    <div class="task-status">
+        {{ task.status }}
+    </div>
+
+    <h3>{{ task.title }}</h3>
+
+    <p class="task-description">
+        Task added by user.
+    </p>
+
+    <div class="task-buttons">
+
+        {% if task.status != 'Completed' %}
+
+        <a href="/complete-task/{{ task.id }}">
+            <button class="complete-btn">Complete</button>
+        </a>
+
+        {% endif %}
+
+        <a href="/delete-task/{{ task.id }}">
+            <button class="delete-btn">Delete</button>
+        </a>
+
+                     </div>
+
+                </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
